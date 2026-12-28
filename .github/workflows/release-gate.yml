@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Install release gate dependency
+        run: python3 -m pip install PyYAML==6.0.3
+
       - name: Run deterministic release gate
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
