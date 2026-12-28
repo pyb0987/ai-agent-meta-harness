@@ -107,3 +107,25 @@ repository changes when practical.
 - **head_ref**: `a26253b6fba552ee3b915d057496ce9882a67f7d`
 - **captured_at**: 2026-07-13
 - **packet_ref**: `archive/v2/packets/pkt-20260713161845-95f69a33.yml`
+
+### Search-set before 20261228101605 ac7c9eba.yml 80e31a37
+- **phase**: before
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: a6c7167e5c041029c4a059f20918622327dff98f8003f5e815fac606b023fde6
+- **stderr_sha256**: a1f58c4079ce5a777ded0a628e81c4eee241511bf0a827fbd5469a2cfd574c46
+- **head_ref**: `a6a2532a9684ea128a086d871529b92c7f385ded`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228191558-ac7c9eba.yml`
+
+### Search-set after 20261228101653 ac7c9eba.yml f71bab8f
+- **phase**: after
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: a6c7167e5c041029c4a059f20918622327dff98f8003f5e815fac606b023fde6
+- **stderr_sha256**: 799413b047a2fed6814a9d098f27df292d36299ebff0c0b76faee58f23ee7c14
+- **head_ref**: `a6a2532a9684ea128a086d871529b92c7f385ded`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228191558-ac7c9eba.yml`
