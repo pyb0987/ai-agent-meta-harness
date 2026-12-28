@@ -43,3 +43,28 @@ Multi-review:
 - Follow-up/residual risk: Confirm checkout cleanliness on GitHub. This flag only affects the checker child.
 - Rerun status: PASS for the focused publication and rejection tests and the active suite.
 - Final acceptance: ADVISORY PASS for bytecode suppression. Publication still requires the formal packet review.
+
+## Hosted test budget
+
+Both attempts of Actions run 52292318027 hit the 300-second command
+timeout in the repository suite. Use the existing --timeout option to give
+each CI command up to 900 seconds within the 30-minute job limit. Keep the
+local default, permissions, test inventory and acceptance criteria intact.
+
+The new test failed before the workflow edit. The focused workflow,
+release runner and missing pointer checks passed afterwards (26 tests).
+Comparing --list in CI mode with and without the flag produced no differences.
+
+Search-set verification:
+
+- BEFORE: PASS `python3 scripts/run-search-set.py` recorded at `trace:backlog/repository-search-set.md#search-set-before-20261228122603-6a8f5678-yml-af58608b`.
+- AFTER: PASS `python3 scripts/run-search-set.py` recorded at `trace:backlog/repository-search-set.md#search-set-after-20261228122624-6a8f5678-yml-600641e0`.
+
+Multi-review:
+
+- Validation layer critic: score 9 PASS. Blocking findings: none. All 16 commands received 900 seconds. Injecting a repository test timeout returned 124 from the command and failure from the aggregate runner.
+- Scope critic: score 9 PASS. Blocking findings: none. Only the timeout argument changed in the workflow. The comparison rejected five mutations to execution, permissions, job limits and comparison base.
+- Score handling: Why not 10 is that two slow commands can consume the entire job budget. Follow-up requires checking hosted execution.
+- Follow-up/residual risk: Confirm the hosted suite completes within both limits.
+- Rerun status: PASS on focused regression and timeout propagation probes.
+- Final acceptance: ADVISORY PASS for the CI timeout change only.
