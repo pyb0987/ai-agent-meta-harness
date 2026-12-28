@@ -6741,6 +6741,7 @@ def run_active_packet_gate(root: Path, args: list[str]) -> subprocess.CompletedP
     return subprocess.run(
         [
             sys.executable,
+            "-B",
             str(ROOT / "scripts" / "check-active-packet-gate.py"),
             "--root",
             str(root),
