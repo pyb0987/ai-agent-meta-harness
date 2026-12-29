@@ -1,0 +1,35 @@
+ProbeTranscript:
+  schema_version: probe-transcript/v1
+  probe_command: "python3 -B -c 'import runpy\nv=runpy.run_path(\"scripts/check-multi-review-result.py\"\
+    )\ncommand=\"python3 -B -c \\\"print(123)\\\"\"\ncritic=dict(probe_command=command,probe_exit_code=0)\n\
+    def replay(out,err):\n transcript=dict(stdout=out,stderr=err,stdout_sha256=v[\"\
+    sha256_text\"](out),stderr_sha256=v[\"sha256_text\"](err))\n errors=[]\n v[\"\
+    replay_probe_command\"](critic,source=\"control\",transcript=transcript,errors=errors)\n\
+    \ return errors\nassert not replay(\"123\\n\",\"\")\nfor stream,errors in [(\"\
+    stdout\",replay(\"321\\n\",\"\")),(\"stderr\",replay(\"123\\n\",\"unobserved\"\
+    ))]:\n assert any(stream+\" hash mismatch\" in e for e in errors), errors\n assert\
+    \ any(stream+\" text mismatch\" in e for e in errors), errors\n print(stream,\"\
+    recomputed digest and altered text rejected by live replay\")\nprint(\"Exact stream\
+    \ control passed\")'"
+  probe_exit_code: 0
+  result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+  result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+  packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+  packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  source_refs:
+  - scripts/agent-review.py
+  - scripts/check-multi-review-result.py
+  - MAINTENANCE.md
+  cwd: .
+  generated_by: pr1_checker
+  date: '2026-12-29'
+  stdout: 'stdout recomputed digest and altered text rejected by live replay
+
+    stderr recomputed digest and altered text rejected by live replay
+
+    Exact stream control passed
+
+    '
+  stderr: ''
+  stdout_sha256: dbd7d2cfaadd8f80a7b8dbd63ba88eabb96f5414114a4aabf38130f7e2ea4837
+  stderr_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

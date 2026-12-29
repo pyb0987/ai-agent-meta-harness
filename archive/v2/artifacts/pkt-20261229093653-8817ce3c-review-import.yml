@@ -1,0 +1,588 @@
+AcceptancePacketReviewImport:
+  schema_version: acceptance-packet-review-import/v1
+  target_binding:
+    packet_id: pkt-20261229093653-8817ce3c
+    packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    review_target_digest: c05adab6b1024be5aff87b921ca7e444fcba11959bb8596160b1579611d3b956
+    baseline_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+    comparison_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+    source_refs: []
+    changed_paths:
+    - .github/workflows/release-gate.yml
+    - MAINTENANCE.md
+    - adapters/codex/README.md
+    - backlog/repository-search-set.md
+    - backlog/review-2026-12-28-adaptive-harness-extraction.md
+    - backlog/review-2026-12-28-cleanup-ci.md
+    - backlog/review-2026-12-29-direct-agent-evidence.md
+    - plugins/ai-agent-meta-harness/README.md
+    - scripts/agent-review.py
+    - scripts/check-governance-acceptance.py
+    - tests/test_agent_review.py
+    - tests/test_release_ci_workflow.py
+    required_review:
+    - checker correctness
+    - claim evidence
+    - evidence auditability
+    - methodology fidelity
+    - release integration
+    - scope boundary
+  MultiReviewResult:
+    schema_version: multi-review-result/v1
+    review_id: mr-pkt-20261229093653-8817ce3c-agents
+    lifecycle: finalized
+    review_mode: governance
+    independence: independent
+    target:
+      summary: Independent review of ec159e412b3dec789e1288ac13afc97cb29c39a8 against
+        3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+      source_refs:
+      - archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    required_critics:
+    - checker-correctness
+    - claim-evidence
+    - evidence-auditability
+    - methodology-fidelity
+    - release-integration
+    - scope-boundary
+    critics:
+    - critic_id: checker-correctness
+      name: Checker Correctness Critic
+      critic_type: validation_layer
+      persona: Reviewer of JSON decision parsing and rejection rules
+      scope: First-round decision eligibility at read_review
+      anti_scope: Runtime replay fidelity and release workflow triggers
+      attack_surface: Repeated JSON keys, numeric coercion and dissent in otherwise
+        eligible submissions
+      primary_failure_mode: A later pass key hides a veto during decoding
+      frame_challenge: false
+      required: true
+      actor: pr1_checker
+      date: '2026-12-29'
+      score: 9
+      verdict: pass
+      veto: false
+      blocking_findings: &id002 []
+      false_green_risk: Permissive JSON decoding could turn conflicting reviewer decisions
+        into a unanimous report.
+      invariant_checked: The parser rejects conflicting verdicts, dissent, open findings
+        and invalid score or attestation types before assembly.
+      validation_layer: structured-validator
+      probe_run: true
+      probe_command: "python3 -B -c 'import json,runpy\nfrom unittest.mock import\
+        \ Mock\na=runpy.run_path(\"scripts/agent-review.py\")\np=Mock()\np.is_symlink.return_value=False\n\
+        probe=dict(target=\"control\",probe_exit_code=0)\nreview=dict.fromkeys(a[\"\
+        FIELDS\"],\"fixture\")\nreview.update(score=9,independent=True,blocking_findings=[],verdict=\"\
+        pass\")\ndef render(**changes):\n return json.dumps(dict(probe=probe,checksum=a[\"\
+        digest\"](json.dumps(probe,sort_keys=True)),review={**review,**changes}))\n\
+        def check(text):\n p.read_text.return_value=text\n return a[\"read_review\"\
+        ](p,\"control\")\nassert check(render())[1]==review\ncases=[render(verdict=\"\
+        concern\"),render(verdict=\"veto\"),render(score=9.0),render(independent=1),render(blocking_findings=[\"\
+        open\"]),render().replace(\"\\\"verdict\\\":\", \"\\\"verdict\\\":\\\"veto\\\
+        \",\\\"verdict\\\":\")]\nfor case in cases:\n try: check(case)\n except ValueError:\
+        \ continue\n raise AssertionError(case)\nprint(\"Control passed. Rejected\
+        \ concern, veto, float score, numeric attestation, open finding and duplicate\
+        \ verdict.\")'"
+      probe_exit_code: 0
+      probe_result: The control parsed and all six negative inputs raised ValueError.
+      probe_interpretation: The collector preserves unanimity even when ordinary JSON
+        parsing would silently discard the first verdict.
+      probe_evidence_refs:
+      - file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-checker-correctness-probe.yml
+      reason_no_probe: null
+      evidence:
+      - A nested veto followed by pass failed with duplicate key checking enabled.
+      - A float score of 9.0 and numeric attestation of 1 both failed despite numeric
+        equality with eligible values.
+      - Concern, veto and a populated blocking list each stopped intake.
+      - review_lineage_sha256:29791ef4117be8cfdd69c5edab239fa4e01b6f2126f025b185a43b531b4d0998
+      - provenance_record_sha256:d82ab2c11d7ebc5b70f1d495f8d9dcf398e3f8a1b9a4bfbb5c48654c3c8ccb11
+      - provenance_record_sha256:987507b3400b17ee419258467b6b88efb7a633abef7499afccf94daff9b8d12c
+      source_refs: &id001
+      - scripts/agent-review.py
+      - tests/test_agent_review.py
+      why_not_10: The parser cannot detect a concern expressed only in free text.
+      residual_risk_disposition: Accept within the documented first-round workflow.
+        Read the conclusions before assembly and route disputed findings to review
+        lineage.
+    - critic_id: claim-evidence
+      name: Claim Evidence Critic
+      critic_type: review_quality
+      persona: Reviewer of the evidence behind reviewer conclusions
+      scope: Trace the assertion of measured probe output from capture through trusted
+        replay.
+      anti_scope: Exclude hosted runner availability and editorial assessment of installation
+        guidance.
+      attack_surface: A reviewer could replace either output stream and recompute
+        every local checksum while retaining a successful exit.
+      primary_failure_mode: Treating a self-consistent transcript as proof of what
+        a command emitted.
+      frame_challenge: true
+      required: true
+      actor: pr1_evidence
+      date: '2026-12-29'
+      score: 9
+      verdict: pass
+      veto: false
+      blocking_findings: &id004 []
+      false_green_risk: Even exact replay of a trivial command can accompany a conclusion
+        that the command never tested.
+      invariant_checked: Replay must distinguish a matching control from altered stdout
+        or stderr carrying fresh corresponding hashes.
+      validation_layer: raw-artifact
+      probe_run: true
+      probe_command: "python3 -B -c 'import runpy,shlex\na=runpy.run_path(\"scripts/agent-review.py\"\
+        )\nv=runpy.run_path(\"scripts/check-multi-review-result.py\")\ncmd=shlex.join([\"\
+        python3\",\"-B\",\"-c\",\"import sys;print(17);print(4,file=sys.stderr)\"\
+        ])\nfor stream in [\"control\",\"stdout\",\"stderr\"]:\n t={\"stdout\":\"\
+        17\\n\",\"stderr\":\"4\\n\"}\n if stream!=\"control\": t[stream]=\"99\\n\"\
+        \n for k in (\"stdout\",\"stderr\"): t[k+\"_sha256\"]=a[\"digest\"](t[k])\n\
+        \ errors=[]\n v[\"replay_probe_command\"]({\"probe_command\":cmd,\"probe_exit_code\"\
+        :0},source=\"test\",transcript=t,errors=errors)\n if len(errors)!=(0 if stream==\"\
+        control\" else 2) or any(stream not in e for e in errors): raise RuntimeError(errors)\n\
+        \ print(stream,len(errors),\"mismatches\")'"
+      probe_exit_code: 0
+      probe_result: Control produced zero mismatches. Altering stdout produced two
+        mismatches and altering stderr independently produced two.
+      probe_interpretation: Both raw text and digest comparisons detected the fabricated
+        streams. The command must still address the actual claim.
+      probe_evidence_refs:
+      - file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-claim-evidence-probe.yml
+      reason_no_probe: null
+      evidence:
+      - The replay control emitted 17 on stdout and 4 on stderr. Each mutation replaced
+        just one stream with 99 and recomputed both hashes.
+      - Assembly calls derive_verdict with replay enabled and packet and report digests.
+        The maintenance guide explicitly requires checking conclusions before replay.
+      source_refs: &id003
+      - scripts/agent-review.py
+      - scripts/check-multi-review-result.py
+      - MAINTENANCE.md
+      - tests/test_agent_review.py
+      why_not_10: Reproducing output cannot authenticate the submitter or certify
+        the inference drawn from that output.
+      residual_risk_disposition: Accept within the documented trusted process. Inspect
+        agent provenance, commands and conclusions independently before assembly.
+    - critic_id: evidence-auditability
+      name: Evidence Auditability Critic
+      critic_type: domain
+      persona: Auditor of captured process output and replay provenance
+      scope: Whether a self-consistent edited stream can survive the assembly replay
+        check
+      anti_scope: Reviewer score thresholds and JSON decision parsing
+      attack_surface: Edited stdout or stderr with a freshly computed matching hash
+      primary_failure_mode: An internally consistent transcript misstates what a successful
+        command printed
+      frame_challenge: true
+      required: true
+      actor: pr1_checker
+      date: '2026-12-29'
+      score: 9
+      verdict: pass
+      veto: false
+      blocking_findings: &id006 []
+      false_green_risk: An exit code of zero and matching saved hashes can coexist
+        with invented evidence.
+      invariant_checked: Live replay compares both stream bytes and decoded text against
+        the linked transcript even if its own hashes match.
+      validation_layer: raw-artifact
+      probe_run: true
+      probe_command: "python3 -B -c 'import runpy\nv=runpy.run_path(\"scripts/check-multi-review-result.py\"\
+        )\ncommand=\"python3 -B -c \\\"print(123)\\\"\"\ncritic=dict(probe_command=command,probe_exit_code=0)\n\
+        def replay(out,err):\n transcript=dict(stdout=out,stderr=err,stdout_sha256=v[\"\
+        sha256_text\"](out),stderr_sha256=v[\"sha256_text\"](err))\n errors=[]\n v[\"\
+        replay_probe_command\"](critic,source=\"control\",transcript=transcript,errors=errors)\n\
+        \ return errors\nassert not replay(\"123\\n\",\"\")\nfor stream,errors in\
+        \ [(\"stdout\",replay(\"321\\n\",\"\")),(\"stderr\",replay(\"123\\n\",\"unobserved\"\
+        ))]:\n assert any(stream+\" hash mismatch\" in e for e in errors), errors\n\
+        \ assert any(stream+\" text mismatch\" in e for e in errors), errors\n print(stream,\"\
+        recomputed digest and altered text rejected by live replay\")\nprint(\"Exact\
+        \ stream control passed\")'"
+      probe_exit_code: 0
+      probe_result: Exact control replay passed. Independent edits to stdout and stderr
+        each produced both hash and text mismatch diagnostics.
+      probe_interpretation: Recomputing a transcript digest alone cannot make false
+        output match the trusted command. Assembly enables replay and supplies packet
+        and report hashes.
+      probe_evidence_refs:
+      - file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-evidence-auditability-probe.yml
+      reason_no_probe: null
+      evidence:
+      - The stdout fixture changed 123 to 321 while retaining a successful command
+        and a consistent stored digest.
+      - The stderr fixture inserted unobserved text with its own correct digest and
+        replay detected both discrepancies.
+      source_refs: &id005
+      - scripts/agent-review.py
+      - scripts/check-multi-review-result.py
+      - MAINTENANCE.md
+      why_not_10: A command can reproduce its own output while testing an irrelevant
+        claim. Replay alone cannot authenticate its author.
+      residual_risk_disposition: Accept for trusted reviewers with the documented
+        command inspection step and independent delivery of submissions.
+    - critic_id: methodology-fidelity
+      name: Methodology Fidelity Critic
+      critic_type: domain
+      persona: Custodian of independent judgment and escalation rules
+      scope: Assess whether the direct collection path preserves independent first-round
+        decisions and routes exceptions to the regular review process.
+      anti_scope: Exclude transcript byte comparisons and the hosted test duration
+        budget.
+      attack_surface: A batch collector could silently normalize a dissenting or incomplete
+        judgment into a unanimous submission.
+      primary_failure_mode: Losing a veto or an unresolved finding while constructing
+        the first-round lineage.
+      frame_challenge: false
+      required: true
+      actor: pr1_evidence
+      date: '2026-12-29'
+      score: 9
+      verdict: pass
+      veto: false
+      blocking_findings: &id008 []
+      false_green_risk: A complete-looking record can carry an inadequate score or
+        explicitly disclaim independence.
+      invariant_checked: Each disqualifying judgment must independently stop intake
+        even when the probe succeeded and other fields retain the passing control
+        values.
+      validation_layer: structured-validator
+      probe_run: true
+      probe_command: "python3 -B -c 'import runpy,json\nfrom unittest.mock import\
+        \ Mock\na=runpy.run_path(\"scripts/agent-review.py\")\np=Mock()\np.is_symlink.return_value=False\n\
+        t={\"critic_id\":\"domain\"}\nprobe={\"target\":t,\"probe_exit_code\":0}\n\
+        review=dict.fromkeys(a[\"FIELDS\"],\"sample\")\nreview.update(independent=True,verdict=\"\
+        pass\",score=9,blocking_findings=[])\nfor change in [{},{\"independent\":False},{\"\
+        score\":8},{\"verdict\":\"veto\"},{\"blocking_findings\":[\"open issue\"]}]:\n\
+        \ p.read_text.return_value=json.dumps(dict(probe=probe,review=dict(review,**change),checksum=a[\"\
+        digest\"](json.dumps(probe,sort_keys=True))))\n try: a[\"read_review\"](p,t)\n\
+        \ except ValueError as e:\n  if not change or \"blocking review\" not in str(e):\
+        \ raise\n  print(\"rejected\",next(iter(change)))\n else:\n  if change: raise\
+        \ RuntimeError(change)\n  print(\"intake control accepted\")'"
+      probe_exit_code: 0
+      probe_result: The in-memory intake control succeeded. Four individual mutations
+        failed for missing independence, score eight, veto and an open finding.
+      probe_interpretation: The collector preserves the unanimous first-round boundary
+        at intake. A rejected judgment requires the regular lineage process.
+      probe_evidence_refs:
+      - file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-methodology-fidelity-probe.yml
+      reason_no_probe: null
+      evidence:
+      - read_review rejected each isolated mutation with the blocking review error.
+        The control tested intake only.
+      - The guide requires preservation of negative records and directs reruns and
+        waivers to the original workflow. Assembly separates validation and review-quality
+        actors and retains individual evidence.
+      source_refs: &id007
+      - core/methodology.md
+      - MAINTENANCE.md
+      - scripts/agent-review.py
+      why_not_10: Separate forms and attestations cannot establish that reviewers
+        kept intermediate reasoning private.
+      residual_risk_disposition: Keep reviewers isolated until submission and retain
+        rejected records for explicit rerun handling. Accept for the documented first-round
+        use.
+    - critic_id: release-integration
+      name: Release Integration Critic
+      critic_type: domain
+      persona: Release failure propagation reviewer
+      scope: release integration
+      anti_scope: Reviewer identity, claim quality and production runner duration
+      attack_surface: Workflow dispatch, CI subset selection, packet gate failure
+        handling and publish preflight
+      primary_failure_mode: Increasing the command timeout silently dropping mandatory
+        packet verification or masking its failure
+      frame_challenge: false
+      required: true
+      actor: pr1_scope
+      date: '2026-12-29'
+      score: 9
+      verdict: pass
+      veto: false
+      blocking_findings: &id010 []
+      false_green_risk: Checking only for the workflow command text could miss a CI
+        subset that swallows nonzero packet exit status.
+      invariant_checked: The configured CI invocation dispatches the base-bound packet
+        gate exactly once, includes repository tests and fails if only that gate fails.
+      validation_layer: derived-verdict
+      probe_run: true
+      probe_command: "python3 -B -c 'import runpy,contextlib,io,subprocess as sp\n\
+        base=\"3c7aeff9f36c98c6e2258412c9ebb59cdccbd022\"\nhead=\"ec159e412b3dec789e1288ac13afc97cb29c39a8\"\
+        \nsp.run([\"git\",\"diff\",\"--exit-code\",\"--quiet\",base,head,\"--\",\"\
+        scripts/verify-release.py\",\"scripts/check-active-packet-gate.py\",\"scripts/check-multi-review-result.py\"\
+        ],check=True)\nworkflow=sp.check_output([\"git\",\"show\",head+\":.github/workflows/release-gate.yml\"\
+        ],text=True)\nassert workflow.strip().endswith('\"'\"'python3 scripts/verify-release.py\
+        \ --ci --base-ref \"$BASE_REF\" --timeout 900'\"'\"')\nmain=runpy.run_path(\"\
+        scripts/verify-release.py\")[\"main\"]\ndef simulate(fail):\n seen=[]\n def\
+        \ run(command,timeout):\n  assert timeout==900\n  seen.append(command.argv)\n\
+        \  return 17 if command.packet_gate and fail else 0\n main.__globals__[\"\
+        run_command\"]=run\n with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):\n\
+        \  status=main([\"--ci\",\"--base-ref\",base,\"--timeout\",\"900\"])\n assert\
+        \ seen.count((\"python3\",\"scripts/check-active-packet-gate.py\",\"--base-ref\"\
+        ,base))==1\n assert (\"python3\",\"-m\",\"unittest\",\"discover\",\"-s\",\"\
+        tests\") in seen\n return status\nassert simulate(False)==0 and simulate(True)==1\n\
+        print(\"CI dispatch includes packet gate and repository tests. Injecting only\
+        \ packet failure 17 changes release status from 0 to 1.\")'"
+      probe_exit_code: 0
+      probe_result: The simulated all-success run returned 0. Injecting status 17
+        only at the packet gate returned 1 from verify-release with the same 900-second
+        per-command timeout.
+      probe_interpretation: The release dispatcher propagates packet failure. The
+        workflow keeps base selection and the publisher independently requires a stable
+        packet before archive generation.
+      probe_evidence_refs:
+      - file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-release-integration-probe.yml
+      reason_no_probe: null
+      evidence:
+      - The pinned release dispatcher, active packet gate and multi-review validator
+        are unchanged from the base.
+      - The workflow invokes CI verification with the selected base. publish_packet
+        checks accepted HEAD and calls validate_packet with require_stable enabled.
+      source_refs: &id009
+      - .github/workflows/release-gate.yml
+      - scripts/verify-release.py
+      - scripts/check-active-packet-gate.py
+      - scripts/check-governance-acceptance.py
+      - scripts/check-multi-review-result.py
+      why_not_10: The injected failure tests dispatch semantics without exercising
+        the hosted runner, dependency installation or full suite duration.
+      residual_risk_disposition: Retain the hosted release check for the published
+        candidate and monitor the 30-minute job limit.
+    - critic_id: scope-boundary
+      name: Scope Boundary Critic
+      critic_type: domain
+      persona: Provider scope and packaging reviewer
+      scope: scope boundary
+      anti_scope: Standalone skill behavior and hosted CI execution
+      attack_surface: Changes to provider runtime, generated bundle and acceptance
+        policy hidden in review tooling
+      primary_failure_mode: Adding a second skill distribution or broadening the checker
+        while describing the work as evidence collection
+      frame_challenge: true
+      required: true
+      actor: pr1_scope
+      date: '2026-12-29'
+      score: 9
+      verdict: pass
+      veto: false
+      blocking_findings: &id012 []
+      false_green_risk: Mirrors can agree even when both ship an unintended skill.
+        A passing collector test cannot establish the distribution boundary.
+      invariant_checked: Only documentation changes in the adapter and bundle, no
+        core changes, and only bytecode suppression in the existing acceptance checker.
+      validation_layer: raw-artifact
+      probe_run: true
+      probe_command: "python3 -B -c 'import subprocess as sp\nbase=\"3c7aeff9f36c98c6e2258412c9ebb59cdccbd022\"\
+        \nhead=\"ec159e412b3dec789e1288ac13afc97cb29c39a8\"\ndef git(*args):\n return\
+        \ sp.check_output([\"git\",*args],text=True)\npaths=git(\"diff\",\"--name-only\"\
+        ,base,head).splitlines()\ndocs=[\"adapters/codex/README.md\",\"plugins/ai-agent-meta-harness/README.md\"\
+        ]\nexpected=set(docs+[\"MAINTENANCE.md\",\"scripts/agent-review.py\",\"scripts/check-governance-acceptance.py\"\
+        ,\".github/workflows/release-gate.yml\",\"tests/test_agent_review.py\",\"\
+        tests/test_release_ci_workflow.py\"])\nassert len(paths)==12 and {p for p\
+        \ in paths if not p.startswith(\"backlog/\")}==expected\nassert all(p.endswith(\"\
+        .md\") for p in paths if p.startswith(\"backlog/\"))\ndef permitted(delta):\n\
+        \ return set(delta)<=expected\nassert not permitted(expected|{\"core/methodology.md\"\
+        })\nassert not permitted(expected|{\"adapters/codex/skills/adaptive-harness/SKILL.md\"\
+        })\ndef additions(path):\n return [s for s in git(\"diff\",base,head,\"--\"\
+        ,path).splitlines() if s.startswith(\"+\") and not s.startswith(\"+++\")]\n\
+        assert additions(docs[0])==additions(docs[1]) and len(additions(docs[0]))==6\n\
+        check=\"scripts/check-governance-acceptance.py\"\nassert git(\"show\",head+\"\
+        :\"+check).replace('\"'\"'            \"-B\",\\n            str(ROOT / \"\
+        scripts\" / \"check-active-packet-gate.py\"),'\"'\"','\"'\"'            str(ROOT\
+        \ / \"scripts\" / \"check-active-packet-gate.py\"),'\"'\"')==git(\"show\"\
+        ,base+\":\"+check)\nprint(\"12 paths, mirrored six-line README additions,\
+        \ checker delta limited to -B. Core and packaged skill mutations rejected.\"\
+        )'"
+      probe_exit_code: 0
+      probe_result: The 12 changed paths passed the inventory check. Both six-line
+        additions matched, removing the active gate interpreter flag restored the
+        baseline checker, and two injected path violations failed the allowlist.
+      probe_interpretation: The packet intent understates the README and CI work.
+        I checked the complete diff against the base and accept these explicitly recorded
+        companion changes. The standalone link adds no provider runtime and the helper
+        still needs the existing importer.
+      probe_evidence_refs:
+      - file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-scope-boundary-probe.yml
+      reason_no_probe: null
+      evidence:
+      - The source and generated README point to the same external installation.
+      - The helper outputs review artifacts and the maintenance instructions retain
+        separate import and stable validation steps.
+      source_refs: &id011
+      - adapters/codex/README.md
+      - plugins/ai-agent-meta-harness/README.md
+      - scripts/check-governance-acceptance.py
+      - scripts/agent-review.py
+      - MAINTENANCE.md
+      why_not_10: The external skill can change independently of these pinned provider
+        files.
+      residual_risk_disposition: Accept the provider boundary for this head. Evaluate
+        standalone releases in their owning repository.
+    reported_final_verdict: PASS
+    derived_verdict: null
+    derivation_errors: []
+  review_lineage:
+  - review_id: review-pkt-20261229093653-8817ce3c-checker-correctness
+    critic: checker correctness
+    scope: First-round decision eligibility at read_review
+    anti_scope: Runtime replay fidelity and release workflow triggers
+    score: 9
+    veto: false
+    actor: pr1_checker
+    role: reviewer
+    date: '2026-12-29'
+    source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    false_green_risk: Permissive JSON decoding could turn conflicting reviewer decisions
+      into a unanimous report.
+    invariant_checked: The parser rejects conflicting verdicts, dissent, open findings
+      and invalid score or attestation types before assembly.
+    evidence:
+    - A nested veto followed by pass failed with duplicate key checking enabled.
+    - A float score of 9.0 and numeric attestation of 1 both failed despite numeric
+      equality with eligible values.
+    - Concern, veto and a populated blocking list each stopped intake.
+    source_refs: *id001
+    blocking_findings: *id002
+    why_not_10: The parser cannot detect a concern expressed only in free text.
+    disposition: Accept within the documented first-round workflow. Read the conclusions
+      before assembly and route disputed findings to review lineage.
+    rerun_of: null
+    fixed_finding_ids: []
+  - review_id: review-pkt-20261229093653-8817ce3c-claim-evidence
+    critic: claim evidence
+    scope: Trace the assertion of measured probe output from capture through trusted
+      replay.
+    anti_scope: Exclude hosted runner availability and editorial assessment of installation
+      guidance.
+    score: 9
+    veto: false
+    actor: pr1_evidence
+    role: reviewer
+    date: '2026-12-29'
+    source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    false_green_risk: Even exact replay of a trivial command can accompany a conclusion
+      that the command never tested.
+    invariant_checked: Replay must distinguish a matching control from altered stdout
+      or stderr carrying fresh corresponding hashes.
+    evidence:
+    - The replay control emitted 17 on stdout and 4 on stderr. Each mutation replaced
+      just one stream with 99 and recomputed both hashes.
+    - Assembly calls derive_verdict with replay enabled and packet and report digests.
+      The maintenance guide explicitly requires checking conclusions before replay.
+    source_refs: *id003
+    blocking_findings: *id004
+    why_not_10: Reproducing output cannot authenticate the submitter or certify the
+      inference drawn from that output.
+    disposition: Accept within the documented trusted process. Inspect agent provenance,
+      commands and conclusions independently before assembly.
+    rerun_of: null
+    fixed_finding_ids: []
+  - review_id: review-pkt-20261229093653-8817ce3c-evidence-auditability
+    critic: evidence auditability
+    scope: Whether a self-consistent edited stream can survive the assembly replay
+      check
+    anti_scope: Reviewer score thresholds and JSON decision parsing
+    score: 9
+    veto: false
+    actor: pr1_checker
+    role: reviewer
+    date: '2026-12-29'
+    source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    false_green_risk: An exit code of zero and matching saved hashes can coexist with
+      invented evidence.
+    invariant_checked: Live replay compares both stream bytes and decoded text against
+      the linked transcript even if its own hashes match.
+    evidence:
+    - The stdout fixture changed 123 to 321 while retaining a successful command and
+      a consistent stored digest.
+    - The stderr fixture inserted unobserved text with its own correct digest and
+      replay detected both discrepancies.
+    source_refs: *id005
+    blocking_findings: *id006
+    why_not_10: A command can reproduce its own output while testing an irrelevant
+      claim. Replay alone cannot authenticate its author.
+    disposition: Accept for trusted reviewers with the documented command inspection
+      step and independent delivery of submissions.
+    rerun_of: null
+    fixed_finding_ids: []
+  - review_id: review-pkt-20261229093653-8817ce3c-methodology-fidelity
+    critic: methodology fidelity
+    scope: Assess whether the direct collection path preserves independent first-round
+      decisions and routes exceptions to the regular review process.
+    anti_scope: Exclude transcript byte comparisons and the hosted test duration budget.
+    score: 9
+    veto: false
+    actor: pr1_evidence
+    role: reviewer
+    date: '2026-12-29'
+    source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    false_green_risk: A complete-looking record can carry an inadequate score or explicitly
+      disclaim independence.
+    invariant_checked: Each disqualifying judgment must independently stop intake
+      even when the probe succeeded and other fields retain the passing control values.
+    evidence:
+    - read_review rejected each isolated mutation with the blocking review error.
+      The control tested intake only.
+    - The guide requires preservation of negative records and directs reruns and waivers
+      to the original workflow. Assembly separates validation and review-quality actors
+      and retains individual evidence.
+    source_refs: *id007
+    blocking_findings: *id008
+    why_not_10: Separate forms and attestations cannot establish that reviewers kept
+      intermediate reasoning private.
+    disposition: Keep reviewers isolated until submission and retain rejected records
+      for explicit rerun handling. Accept for the documented first-round use.
+    rerun_of: null
+    fixed_finding_ids: []
+  - review_id: review-pkt-20261229093653-8817ce3c-release-integration
+    critic: release integration
+    scope: release integration
+    anti_scope: Reviewer identity, claim quality and production runner duration
+    score: 9
+    veto: false
+    actor: pr1_scope
+    role: reviewer
+    date: '2026-12-29'
+    source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    false_green_risk: Checking only for the workflow command text could miss a CI
+      subset that swallows nonzero packet exit status.
+    invariant_checked: The configured CI invocation dispatches the base-bound packet
+      gate exactly once, includes repository tests and fails if only that gate fails.
+    evidence:
+    - The pinned release dispatcher, active packet gate and multi-review validator
+      are unchanged from the base.
+    - The workflow invokes CI verification with the selected base. publish_packet
+      checks accepted HEAD and calls validate_packet with require_stable enabled.
+    source_refs: *id009
+    blocking_findings: *id010
+    why_not_10: The injected failure tests dispatch semantics without exercising the
+      hosted runner, dependency installation or full suite duration.
+    disposition: Retain the hosted release check for the published candidate and monitor
+      the 30-minute job limit.
+    rerun_of: null
+    fixed_finding_ids: []
+  - review_id: review-pkt-20261229093653-8817ce3c-scope-boundary
+    critic: scope boundary
+    scope: scope boundary
+    anti_scope: Standalone skill behavior and hosted CI execution
+    score: 9
+    veto: false
+    actor: pr1_scope
+    role: reviewer
+    date: '2026-12-29'
+    source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    false_green_risk: Mirrors can agree even when both ship an unintended skill. A
+      passing collector test cannot establish the distribution boundary.
+    invariant_checked: Only documentation changes in the adapter and bundle, no core
+      changes, and only bytecode suppression in the existing acceptance checker.
+    evidence:
+    - The source and generated README point to the same external installation.
+    - The helper outputs review artifacts and the maintenance instructions retain
+      separate import and stable validation steps.
+    source_refs: *id011
+    blocking_findings: *id012
+    why_not_10: The external skill can change independently of these pinned provider
+      files.
+    disposition: Accept the provider boundary for this head. Evaluate standalone releases
+      in their owning repository.
+    rerun_of: null
+    fixed_finding_ids: []

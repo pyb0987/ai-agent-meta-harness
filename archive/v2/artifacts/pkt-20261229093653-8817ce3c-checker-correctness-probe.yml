@@ -1,0 +1,34 @@
+ProbeTranscript:
+  schema_version: probe-transcript/v1
+  probe_command: "python3 -B -c 'import json,runpy\nfrom unittest.mock import Mock\n\
+    a=runpy.run_path(\"scripts/agent-review.py\")\np=Mock()\np.is_symlink.return_value=False\n\
+    probe=dict(target=\"control\",probe_exit_code=0)\nreview=dict.fromkeys(a[\"FIELDS\"\
+    ],\"fixture\")\nreview.update(score=9,independent=True,blocking_findings=[],verdict=\"\
+    pass\")\ndef render(**changes):\n return json.dumps(dict(probe=probe,checksum=a[\"\
+    digest\"](json.dumps(probe,sort_keys=True)),review={**review,**changes}))\ndef\
+    \ check(text):\n p.read_text.return_value=text\n return a[\"read_review\"](p,\"\
+    control\")\nassert check(render())[1]==review\ncases=[render(verdict=\"concern\"\
+    ),render(verdict=\"veto\"),render(score=9.0),render(independent=1),render(blocking_findings=[\"\
+    open\"]),render().replace(\"\\\"verdict\\\":\", \"\\\"verdict\\\":\\\"veto\\\"\
+    ,\\\"verdict\\\":\")]\nfor case in cases:\n try: check(case)\n except ValueError:\
+    \ continue\n raise AssertionError(case)\nprint(\"Control passed. Rejected concern,\
+    \ veto, float score, numeric attestation, open finding and duplicate verdict.\"\
+    )'"
+  probe_exit_code: 0
+  result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+  result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+  packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+  packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  source_refs:
+  - scripts/agent-review.py
+  - tests/test_agent_review.py
+  cwd: .
+  generated_by: pr1_checker
+  date: '2026-12-29'
+  stdout: 'Control passed. Rejected concern, veto, float score, numeric attestation,
+    open finding and duplicate verdict.
+
+    '
+  stderr: ''
+  stdout_sha256: 3c11a7905c446925f12142c14d38ceaaf0a78c1d8439e085df8ff769c897c2c7
+  stderr_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
