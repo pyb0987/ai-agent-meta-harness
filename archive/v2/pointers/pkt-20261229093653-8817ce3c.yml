@@ -1,0 +1,68 @@
+AcceptancePacketPointer:
+  schema_version: acceptance-packet-pointer/v1
+  packet_id: pkt-20261229093653-8817ce3c
+  packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+  packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  checker_version: v2.0-draft
+  inference_rule_version: v2.0-draft
+  baseline_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+  comparison_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+  head_commit: ec159e412b3dec789e1288ac13afc97cb29c39a8
+  archive_commit: c6905f0ec15b3b477cbd963f0d6c4397b429bf1e
+  stable_target: base-ref:3c7aeff9f36c98c6e2258412c9ebb59cdccbd022...3c7aeff9f36c98c6e2258412c9ebb59cdccbd022@ec159e412b3dec789e1288ac13afc97cb29c39a8
+  decision_status: accepted
+  command_artifacts:
+  - artifact_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-git-diff-check.log
+    artifact_sha256: a7595ca648ba8737c1b3782a9f39b728a27102bf76d83a0a440f436310f938f7
+    command: git diff --check 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022...ec159e412b3dec789e1288ac13afc97cb29c39a8
+  claim_artifacts:
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-regression.jsonl
+    source_sha256: 0edc1c43ece0afdacdf11ca9bdab29528835fa8b9b6d1dd10e39227c63a436bf
+  review_import_artifacts:
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    source_sha256: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+    review_target_digest: c05adab6b1024be5aff87b921ca7e444fcba11959bb8596160b1579611d3b956
+    review_ids:
+    - review-pkt-20261229093653-8817ce3c-checker-correctness
+    - review-pkt-20261229093653-8817ce3c-claim-evidence
+    - review-pkt-20261229093653-8817ce3c-evidence-auditability
+    - review-pkt-20261229093653-8817ce3c-methodology-fidelity
+    - review-pkt-20261229093653-8817ce3c-release-integration
+    - review-pkt-20261229093653-8817ce3c-scope-boundary
+  probe_transcripts:
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-checker-correctness-probe.yml
+    transcript_sha256: 1234b1b9e6c0bc793f99aa099a79951c7b9a300befe8ca352ff3a82890a9af1d
+    result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+    packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-claim-evidence-probe.yml
+    transcript_sha256: 91f200b8df7fa739b6db1c2477e0db829c3aee89fc829158d4ae23fba82cee79
+    result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+    packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-evidence-auditability-probe.yml
+    transcript_sha256: c53520d7723fa485cf056b001e8043578d761d4e462ff7b181cf61875d739618
+    result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+    packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-methodology-fidelity-probe.yml
+    transcript_sha256: eab0abbf977076900fcfa516417d32d1ce2d2d045c72a2843c19d687b8fcd1fe
+    result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+    packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-release-integration-probe.yml
+    transcript_sha256: f4a895abca4a84f1795c18c05131af1acc2bd94984abb148ab1d9a826d99f41e
+    result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+    packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-scope-boundary-probe.yml
+    transcript_sha256: b76c74006a0c7b2ace58901b7227b17f9ff33d46aa8630c9991f2d7e31a943d3
+    result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+    result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+    packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+    packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c

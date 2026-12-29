@@ -1,0 +1,431 @@
+AcceptancePacket:
+  meta:
+    packet_id: pkt-20261229093653-8817ce3c
+    schema_version: v2.0-draft
+    lifecycle: finalized
+    mode: base-ref
+    created_at: 2026-12-29
+    finalized_at: 2026-12-29
+  input:
+    intent: Collect direct independent agent review records and measured probe output
+      for PR 1 using the existing governance validator
+    actor: codex
+    source_refs: []
+    user_judgment: {}
+  result:
+    inference:
+      change_class: harness-affecting
+      impact: high
+      changed_paths:
+      - .github/workflows/release-gate.yml
+      - MAINTENANCE.md
+      - adapters/codex/README.md
+      - backlog/repository-search-set.md
+      - backlog/review-2026-12-28-adaptive-harness-extraction.md
+      - backlog/review-2026-12-28-cleanup-ci.md
+      - backlog/review-2026-12-29-direct-agent-evidence.md
+      - plugins/ai-agent-meta-harness/README.md
+      - scripts/agent-review.py
+      - scripts/check-governance-acceptance.py
+      - tests/test_agent_review.py
+      - tests/test_release_ci_workflow.py
+      intended_scope: Collect direct independent agent review records and measured
+        probe output for PR 1 using the existing governance validator
+      actual_scope: .github/workflows/release-gate.yml, MAINTENANCE.md, adapters/codex/README.md,
+        backlog/repository-search-set.md, backlog/review-2026-12-28-adaptive-harness-extraction.md,
+        backlog/review-2026-12-28-cleanup-ci.md, backlog/review-2026-12-29-direct-agent-evidence.md,
+        plugins/ai-agent-meta-harness/README.md, scripts/agent-review.py, scripts/check-governance-acceptance.py,
+        tests/test_agent_review.py, tests/test_release_ci_workflow.py
+      deviations: []
+      isolation: isolated
+      protected_boundary_changed: true
+      required_evidence: &id001
+      - git diff --check 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022...ec159e412b3dec789e1288ac13afc97cb29c39a8
+      required_review:
+      - checker correctness
+      - claim evidence
+      - evidence auditability
+      - methodology fidelity
+      - release integration
+      - scope boundary
+    evidence:
+      baseline_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+      comparison_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+      accepted_head_commit: ec159e412b3dec789e1288ac13afc97cb29c39a8
+      evaluator_boundary:
+        status: unchanged
+        commands: *id001
+      command_results:
+      - command: git diff --check 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022...ec159e412b3dec789e1288ac13afc97cb29c39a8
+        status: pass
+        artifact_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-git-diff-check.log
+      source_refs:
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:.github/workflows/release-gate.yml
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:MAINTENANCE.md
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:adapters/codex/README.md
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/repository-search-set.md
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-28-adaptive-harness-extraction.md
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-28-cleanup-ci.md
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-29-direct-agent-evidence.md
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:plugins/ai-agent-meta-harness/README.md
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:scripts/agent-review.py
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:scripts/check-governance-acceptance.py
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:tests/test_agent_review.py
+      - git:ec159e412b3dec789e1288ac13afc97cb29c39a8:tests/test_release_ci_workflow.py
+      resolved_refs:
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:.github/workflows/release-gate.yml
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:.github/workflows/release-gate.yml
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:MAINTENANCE.md
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:MAINTENANCE.md
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:adapters/codex/README.md
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:adapters/codex/README.md
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/repository-search-set.md
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/repository-search-set.md
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-28-adaptive-harness-extraction.md
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-28-adaptive-harness-extraction.md
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-28-cleanup-ci.md
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-28-cleanup-ci.md
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-29-direct-agent-evidence.md
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:backlog/review-2026-12-29-direct-agent-evidence.md
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:plugins/ai-agent-meta-harness/README.md
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:plugins/ai-agent-meta-harness/README.md
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:scripts/agent-review.py
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:scripts/agent-review.py
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:scripts/check-governance-acceptance.py
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:scripts/check-governance-acceptance.py
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:tests/test_agent_review.py
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:tests/test_agent_review.py
+      - origin: generated
+        relation: source
+        ref: git:ec159e412b3dec789e1288ac13afc97cb29c39a8:tests/test_release_ci_workflow.py
+        status: resolved
+        target: ec159e412b3dec789e1288ac13afc97cb29c39a8:tests/test_release_ci_workflow.py
+      - origin: generated
+        relation: artifact
+        ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-git-diff-check.log
+        status: resolved
+        target: archive/v2/artifacts/pkt-20261229093653-8817ce3c-git-diff-check.log
+      - origin: generated
+        relation: claim-evidence
+        ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-regression.jsonl
+        status: resolved
+        target: archive/v2/artifacts/pkt-20261229093653-8817ce3c-regression.jsonl
+      - origin: generated
+        relation: review-provenance
+        ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        status: resolved
+        target: archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+      - origin: generated
+        relation: waiver-provenance
+        ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        status: resolved
+        target: archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+      trace_refs:
+        search_set_before: null
+        search_set_after: null
+        evolution: []
+        failures: []
+        disposition: 'PR #1 maintainer approved the two reference substitutions on
+          2026-12-29. Both exact-commit reruns are included as raw claim evidence.
+          No test, reviewer or release check was skipped.'
+      skipped:
+      - evidence: search_set_before
+        actor: pyb0987
+        role: maintainer
+        date: 2026-12-29
+        reason: 'Maintainer approved replacing only the before in-commit reference
+          for PR #1. The tracked working-branch capture has a different HEAD and committing
+          a new final capture changes the reviewed commit. All ten active cases ran
+          successfully in a clean checkout of 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022.
+          See file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-regression.jsonl.'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+      - evidence: search_set_after
+        actor: pyb0987
+        role: maintainer
+        date: 2026-12-29
+        reason: 'Maintainer approved replacing only the after in-commit reference
+          for PR #1. The tracked working-branch capture has a different HEAD and committing
+          a new final capture changes the reviewed commit. All ten active cases ran
+          successfully in a clean checkout of ec159e412b3dec789e1288ac13afc97cb29c39a8.
+          See file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-regression.jsonl.'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+      claims:
+      - claim: The provider retains four bundled Codex skills and synchronized documentation.
+          Both exact revisions passed all ten active cases. The reviewed head passed
+          113 focused collector and governance tests.
+        raw_evidence_refs:
+        - file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-regression.jsonl
+      review_imports:
+      - source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        format: acceptance-packet-review-import/v1
+        source_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+        status: imported
+        review_ids:
+        - review-pkt-20261229093653-8817ce3c-checker-correctness
+        - review-pkt-20261229093653-8817ce3c-claim-evidence
+        - review-pkt-20261229093653-8817ce3c-evidence-auditability
+        - review-pkt-20261229093653-8817ce3c-methodology-fidelity
+        - review-pkt-20261229093653-8817ce3c-release-integration
+        - review-pkt-20261229093653-8817ce3c-scope-boundary
+        target_binding:
+          packet_id: pkt-20261229093653-8817ce3c
+          packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+          review_target_digest: c05adab6b1024be5aff87b921ca7e444fcba11959bb8596160b1579611d3b956
+          baseline_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+          comparison_ref: 3c7aeff9f36c98c6e2258412c9ebb59cdccbd022
+          source_refs: []
+          changed_paths:
+          - .github/workflows/release-gate.yml
+          - MAINTENANCE.md
+          - adapters/codex/README.md
+          - backlog/repository-search-set.md
+          - backlog/review-2026-12-28-adaptive-harness-extraction.md
+          - backlog/review-2026-12-28-cleanup-ci.md
+          - backlog/review-2026-12-29-direct-agent-evidence.md
+          - plugins/ai-agent-meta-harness/README.md
+          - scripts/agent-review.py
+          - scripts/check-governance-acceptance.py
+          - tests/test_agent_review.py
+          - tests/test_release_ci_workflow.py
+          required_review:
+          - checker correctness
+          - claim evidence
+          - evidence auditability
+          - methodology fidelity
+          - release integration
+          - scope boundary
+    judgment:
+      reviews:
+      - review_id: review-pkt-20261229093653-8817ce3c-checker-correctness
+        critic: checker correctness
+        scope: First-round decision eligibility at read_review
+        anti_scope: Runtime replay fidelity and release workflow triggers
+        score: 9
+        veto: false
+        actor: pr1_checker
+        role: reviewer
+        date: '2026-12-29'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        false_green_risk: Permissive JSON decoding could turn conflicting reviewer
+          decisions into a unanimous report.
+        invariant_checked: The parser rejects conflicting verdicts, dissent, open
+          findings and invalid score or attestation types before assembly.
+        evidence:
+        - A nested veto followed by pass failed with duplicate key checking enabled.
+        - A float score of 9.0 and numeric attestation of 1 both failed despite numeric
+          equality with eligible values.
+        - Concern, veto and a populated blocking list each stopped intake.
+        source_refs:
+        - scripts/agent-review.py
+        - tests/test_agent_review.py
+        blocking_findings: []
+        why_not_10: The parser cannot detect a concern expressed only in free text.
+        disposition: Accept within the documented first-round workflow. Read the conclusions
+          before assembly and route disputed findings to review lineage.
+        rerun_of: null
+        fixed_finding_ids: []
+      - review_id: review-pkt-20261229093653-8817ce3c-claim-evidence
+        critic: claim evidence
+        scope: Trace the assertion of measured probe output from capture through trusted
+          replay.
+        anti_scope: Exclude hosted runner availability and editorial assessment of
+          installation guidance.
+        score: 9
+        veto: false
+        actor: pr1_evidence
+        role: reviewer
+        date: '2026-12-29'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        false_green_risk: Even exact replay of a trivial command can accompany a conclusion
+          that the command never tested.
+        invariant_checked: Replay must distinguish a matching control from altered
+          stdout or stderr carrying fresh corresponding hashes.
+        evidence:
+        - The replay control emitted 17 on stdout and 4 on stderr. Each mutation replaced
+          just one stream with 99 and recomputed both hashes.
+        - Assembly calls derive_verdict with replay enabled and packet and report
+          digests. The maintenance guide explicitly requires checking conclusions
+          before replay.
+        source_refs:
+        - scripts/agent-review.py
+        - scripts/check-multi-review-result.py
+        - MAINTENANCE.md
+        - tests/test_agent_review.py
+        blocking_findings: []
+        why_not_10: Reproducing output cannot authenticate the submitter or certify
+          the inference drawn from that output.
+        disposition: Accept within the documented trusted process. Inspect agent provenance,
+          commands and conclusions independently before assembly.
+        rerun_of: null
+        fixed_finding_ids: []
+      - review_id: review-pkt-20261229093653-8817ce3c-evidence-auditability
+        critic: evidence auditability
+        scope: Whether a self-consistent edited stream can survive the assembly replay
+          check
+        anti_scope: Reviewer score thresholds and JSON decision parsing
+        score: 9
+        veto: false
+        actor: pr1_checker
+        role: reviewer
+        date: '2026-12-29'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        false_green_risk: An exit code of zero and matching saved hashes can coexist
+          with invented evidence.
+        invariant_checked: Live replay compares both stream bytes and decoded text
+          against the linked transcript even if its own hashes match.
+        evidence:
+        - The stdout fixture changed 123 to 321 while retaining a successful command
+          and a consistent stored digest.
+        - The stderr fixture inserted unobserved text with its own correct digest
+          and replay detected both discrepancies.
+        source_refs:
+        - scripts/agent-review.py
+        - scripts/check-multi-review-result.py
+        - MAINTENANCE.md
+        blocking_findings: []
+        why_not_10: A command can reproduce its own output while testing an irrelevant
+          claim. Replay alone cannot authenticate its author.
+        disposition: Accept for trusted reviewers with the documented command inspection
+          step and independent delivery of submissions.
+        rerun_of: null
+        fixed_finding_ids: []
+      - review_id: review-pkt-20261229093653-8817ce3c-methodology-fidelity
+        critic: methodology fidelity
+        scope: Assess whether the direct collection path preserves independent first-round
+          decisions and routes exceptions to the regular review process.
+        anti_scope: Exclude transcript byte comparisons and the hosted test duration
+          budget.
+        score: 9
+        veto: false
+        actor: pr1_evidence
+        role: reviewer
+        date: '2026-12-29'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        false_green_risk: A complete-looking record can carry an inadequate score
+          or explicitly disclaim independence.
+        invariant_checked: Each disqualifying judgment must independently stop intake
+          even when the probe succeeded and other fields retain the passing control
+          values.
+        evidence:
+        - read_review rejected each isolated mutation with the blocking review error.
+          The control tested intake only.
+        - The guide requires preservation of negative records and directs reruns and
+          waivers to the original workflow. Assembly separates validation and review-quality
+          actors and retains individual evidence.
+        source_refs:
+        - core/methodology.md
+        - MAINTENANCE.md
+        - scripts/agent-review.py
+        blocking_findings: []
+        why_not_10: Separate forms and attestations cannot establish that reviewers
+          kept intermediate reasoning private.
+        disposition: Keep reviewers isolated until submission and retain rejected
+          records for explicit rerun handling. Accept for the documented first-round
+          use.
+        rerun_of: null
+        fixed_finding_ids: []
+      - review_id: review-pkt-20261229093653-8817ce3c-release-integration
+        critic: release integration
+        scope: release integration
+        anti_scope: Reviewer identity, claim quality and production runner duration
+        score: 9
+        veto: false
+        actor: pr1_scope
+        role: reviewer
+        date: '2026-12-29'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        false_green_risk: Checking only for the workflow command text could miss a
+          CI subset that swallows nonzero packet exit status.
+        invariant_checked: The configured CI invocation dispatches the base-bound
+          packet gate exactly once, includes repository tests and fails if only that
+          gate fails.
+        evidence:
+        - The pinned release dispatcher, active packet gate and multi-review validator
+          are unchanged from the base.
+        - The workflow invokes CI verification with the selected base. publish_packet
+          checks accepted HEAD and calls validate_packet with require_stable enabled.
+        source_refs:
+        - .github/workflows/release-gate.yml
+        - scripts/verify-release.py
+        - scripts/check-active-packet-gate.py
+        - scripts/check-governance-acceptance.py
+        - scripts/check-multi-review-result.py
+        blocking_findings: []
+        why_not_10: The injected failure tests dispatch semantics without exercising
+          the hosted runner, dependency installation or full suite duration.
+        disposition: Retain the hosted release check for the published candidate and
+          monitor the 30-minute job limit.
+        rerun_of: null
+        fixed_finding_ids: []
+      - review_id: review-pkt-20261229093653-8817ce3c-scope-boundary
+        critic: scope boundary
+        scope: scope boundary
+        anti_scope: Standalone skill behavior and hosted CI execution
+        score: 9
+        veto: false
+        actor: pr1_scope
+        role: reviewer
+        date: '2026-12-29'
+        source_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+        false_green_risk: Mirrors can agree even when both ship an unintended skill.
+          A passing collector test cannot establish the distribution boundary.
+        invariant_checked: Only documentation changes in the adapter and bundle, no
+          core changes, and only bytecode suppression in the existing acceptance checker.
+        evidence:
+        - The source and generated README point to the same external installation.
+        - The helper outputs review artifacts and the maintenance instructions retain
+          separate import and stable validation steps.
+        source_refs:
+        - adapters/codex/README.md
+        - plugins/ai-agent-meta-harness/README.md
+        - scripts/check-governance-acceptance.py
+        - scripts/agent-review.py
+        - MAINTENANCE.md
+        blocking_findings: []
+        why_not_10: The external skill can change independently of these pinned provider
+          files.
+        disposition: Accept the provider boundary for this head. Evaluate standalone
+          releases in their owning repository.
+        rerun_of: null
+        fixed_finding_ids: []
+      waivers: []
+      downgrades: []
+      residual_risk: []
+    decision:
+      accepted: true
+      stable_handoff_eligible: true
+      reason: Required durable evidence and imported multi-review passed.
+      next_action: Publish active archive pointer.

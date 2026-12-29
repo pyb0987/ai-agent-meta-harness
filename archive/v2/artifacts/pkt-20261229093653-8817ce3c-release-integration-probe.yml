@@ -1,0 +1,39 @@
+ProbeTranscript:
+  schema_version: probe-transcript/v1
+  probe_command: "python3 -B -c 'import runpy,contextlib,io,subprocess as sp\nbase=\"\
+    3c7aeff9f36c98c6e2258412c9ebb59cdccbd022\"\nhead=\"ec159e412b3dec789e1288ac13afc97cb29c39a8\"\
+    \nsp.run([\"git\",\"diff\",\"--exit-code\",\"--quiet\",base,head,\"--\",\"scripts/verify-release.py\"\
+    ,\"scripts/check-active-packet-gate.py\",\"scripts/check-multi-review-result.py\"\
+    ],check=True)\nworkflow=sp.check_output([\"git\",\"show\",head+\":.github/workflows/release-gate.yml\"\
+    ],text=True)\nassert workflow.strip().endswith('\"'\"'python3 scripts/verify-release.py\
+    \ --ci --base-ref \"$BASE_REF\" --timeout 900'\"'\"')\nmain=runpy.run_path(\"\
+    scripts/verify-release.py\")[\"main\"]\ndef simulate(fail):\n seen=[]\n def run(command,timeout):\n\
+    \  assert timeout==900\n  seen.append(command.argv)\n  return 17 if command.packet_gate\
+    \ and fail else 0\n main.__globals__[\"run_command\"]=run\n with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):\n\
+    \  status=main([\"--ci\",\"--base-ref\",base,\"--timeout\",\"900\"])\n assert\
+    \ seen.count((\"python3\",\"scripts/check-active-packet-gate.py\",\"--base-ref\"\
+    ,base))==1\n assert (\"python3\",\"-m\",\"unittest\",\"discover\",\"-s\",\"tests\"\
+    ) in seen\n return status\nassert simulate(False)==0 and simulate(True)==1\nprint(\"\
+    CI dispatch includes packet gate and repository tests. Injecting only packet failure\
+    \ 17 changes release status from 0 to 1.\")'"
+  probe_exit_code: 0
+  result_ref: file:archive/v2/artifacts/pkt-20261229093653-8817ce3c-review-import.yml
+  result_digest: b197299c0a7c0ff2526705549abfd307764ab6eb73e36f28305a0b03fc28b347
+  packet_ref: archive/v2/packets/pkt-20261229093653-8817ce3c.yml
+  packet_sha256: 99f9dfc2c8ce185dfa10d1c34f831f6333aa56270d8f37165e7e5046e1e0641c
+  source_refs:
+  - .github/workflows/release-gate.yml
+  - scripts/verify-release.py
+  - scripts/check-active-packet-gate.py
+  - scripts/check-governance-acceptance.py
+  - scripts/check-multi-review-result.py
+  cwd: .
+  generated_by: pr1_scope
+  date: '2026-12-29'
+  stdout: 'CI dispatch includes packet gate and repository tests. Injecting only packet
+    failure 17 changes release status from 0 to 1.
+
+    '
+  stderr: ''
+  stdout_sha256: 2f30ff647d59f5399317204e117628564d2099bb2f1bb9e6f937b7375a24fc01
+  stderr_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

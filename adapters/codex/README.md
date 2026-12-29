@@ -327,3 +327,9 @@ Then ask Codex:
 ```text
 apply codex-harness to this project
 ```
+
+## Adaptive development
+
+The optional [adaptive-harness](https://github.com/pyb0987/adaptive-harness)
+skill is maintained and installed separately. See its repository for setup,
+project-specific prompts and the five-level development loop.

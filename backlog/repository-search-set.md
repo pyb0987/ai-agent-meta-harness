@@ -107,3 +107,113 @@ repository changes when practical.
 - **head_ref**: `a26253b6fba552ee3b915d057496ce9882a67f7d`
 - **captured_at**: 2026-07-13
 - **packet_ref**: `archive/v2/packets/pkt-20260713161845-95f69a33.yml`
+
+### Search-set before 20261228101605 ac7c9eba.yml 80e31a37
+- **phase**: before
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: a6c7167e5c041029c4a059f20918622327dff98f8003f5e815fac606b023fde6
+- **stderr_sha256**: a1f58c4079ce5a777ded0a628e81c4eee241511bf0a827fbd5469a2cfd574c46
+- **head_ref**: `a6a2532a9684ea128a086d871529b92c7f385ded`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228191558-ac7c9eba.yml`
+
+### Search-set after 20261228101653 ac7c9eba.yml f71bab8f
+- **phase**: after
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: a6c7167e5c041029c4a059f20918622327dff98f8003f5e815fac606b023fde6
+- **stderr_sha256**: 799413b047a2fed6814a9d098f27df292d36299ebff0c0b76faee58f23ee7c14
+- **head_ref**: `a6a2532a9684ea128a086d871529b92c7f385ded`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228191558-ac7c9eba.yml`
+
+### Search-set before 20261228120316 1748f656.yml e61c7b55
+- **phase**: before
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: 337cf122b8a6a7765eecaf1a0812f7e7eeba91d459d7234170668a6b6eb1a5f9
+- **head_ref**: `b861da528e256dad12b4bf0ac43c828b76f18305`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228210310-1748f656.yml`
+
+### Search-set after 20261228120350 1748f656.yml 48ad8862
+- **phase**: after
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: 1e9c40a347427fac353d79f4079aa8d384b79fdbc80c9281cccb7efe47f8e23d
+- **head_ref**: `b861da528e256dad12b4bf0ac43c828b76f18305`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228210310-1748f656.yml`
+
+### Search-set before 20261228121103 419f6b97.yml fab6460f
+- **phase**: before
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: c7e67f0a14bee0382c46f50cdfd93aec0d31ccda6a1354f4653c4e49ac91d128
+- **head_ref**: `e3064283a0c382f352753115bcbf81908ac670f4`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228211056-419f6b97.yml`
+
+### Search-set after 20261228121116 419f6b97.yml e2ef82c7
+- **phase**: after
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: 8ecd3f8fed93e9d91b930a8624fdc3a4352e4b2aee47661a39b20ebdca4ae866
+- **head_ref**: `e3064283a0c382f352753115bcbf81908ac670f4`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228211056-419f6b97.yml`
+
+### Search-set before 20261228122603 6a8f5678.yml af58608b
+- **phase**: before
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: bc0ff45df0264fb36edfb2b9823746532d09cff344f3d4a2913adaf2605aefc1
+- **head_ref**: `2a71b96c8e3e77f035704423592a085f0b812d75`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228212556-6a8f5678.yml`
+
+### Search-set after 20261228122624 6a8f5678.yml 600641e0
+- **phase**: after
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: 81c1762ffd0fca0c4ec4a98c62e5e681bd4a82997cf63b9061622cd6dff3e45d
+- **head_ref**: `2a71b96c8e3e77f035704423592a085f0b812d75`
+- **captured_at**: 2026-12-28
+- **packet_ref**: `archive/v2/packets/pkt-20261228212556-6a8f5678.yml`
+
+### Search-set before 20261229003700 8817ce3c.yml c7b6c4ec
+- **phase**: before
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: d5b177390ba1970b968a7f4e5a217b7095a164f2f5321276913ba38c1965c0f3
+- **head_ref**: `44edf5eb89ef82fad9230bc7eec21a896d7ff026`
+- **captured_at**: 2026-12-29
+- **packet_ref**: `archive/v2/packets/pkt-20261229093653-8817ce3c.yml`
+
+### Search-set after 20261229004059 8817ce3c.yml 5ac58c2b
+- **phase**: after
+- **status**: PASS
+- **command**: `python3 scripts/run-search-set.py`
+- **exit_code**: 0
+- **stdout_sha256**: 9e4b79ffc4630fe77a315d97d0f7f0bc0d9d789263db031cb3898d5af69cd48a
+- **stderr_sha256**: 5d85c451627aa12a771aef24ff198d5f05c0f24c7f06db71af62d228ba67de81
+- **head_ref**: `44edf5eb89ef82fad9230bc7eec21a896d7ff026`
+- **captured_at**: 2026-12-29
+- **packet_ref**: `archive/v2/packets/pkt-20261229093653-8817ce3c.yml`

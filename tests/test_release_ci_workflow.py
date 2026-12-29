@@ -21,6 +21,11 @@ class ReleaseCiWorkflowTests(unittest.TestCase):
         self.assertIn("BASE_REF=\"origin/${{ github.base_ref }}\"", text)
         self.assertIn("BASE_REF=\"${{ github.event.before }}\"", text)
 
+    def test_ci_allows_slow_repository_suite_within_job_limit(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('python3 scripts/verify-release.py --ci --base-ref "$BASE_REF" --timeout 900\n', text)
+        self.assertIn("timeout-minutes: 30", text)
+
     def test_workflow_uses_explicit_release_gate_not_plain_unittest(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
 

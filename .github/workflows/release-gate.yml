@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Install release gate dependency
+        run: python3 -m pip install PyYAML==6.0.3
+
       - name: Run deterministic release gate
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
@@ -37,4 +40,4 @@ jobs:
             BASE_REF="origin/main"
           fi
 
-          python3 scripts/verify-release.py --ci --base-ref "$BASE_REF"
+          python3 scripts/verify-release.py --ci --base-ref "$BASE_REF" --timeout 900
