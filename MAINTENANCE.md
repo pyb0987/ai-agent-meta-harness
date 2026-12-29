@@ -200,6 +200,59 @@ describing archived transition evidence. A bootstrap note includes:
 This bootstrap note is temporary compatibility evidence, not the current v2
 target.
 
+### Direct independent review
+
+After base-ref finalization, agents can submit evidence directly instead of
+editing the shared review template. Use a clean, trusted checkout at the
+packet's exact head. Keep the packet and its command logs. Choose this route
+before running review-template, since existing files are never replaced.
+
+```sh
+packet=archive/v2/packets/PACKET_ID.yml
+inbox=$(mktemp -d)
+python3 -B scripts/agent-review.py "$packet" "$inbox" list
+```
+
+Assign the listed scopes to independent reviewers. Give each reviewer the
+packet, inbox location and scope. Keep findings separate until submission.
+A reviewer runs a deterministic probe from the repository root, for example
+
+```sh
+python3 -B scripts/agent-review.py "$packet" "$inbox" capture scope-boundary "$reviewer" -- git diff --check "$base" "$head"
+```
+
+Use the actual reviewer identity and exact commit IDs. Choose a probe that
+can disprove the assigned claim. Avoid secrets, variable timing output and
+commands that change files. Each reviewer edits only the review object in
+their own SCOPE.json after examining the captured output. Fill in the
+judgment fields, including evidence and repository-relative source_refs
+as lists, the independent attestation and frame_challenge as booleans,
+and verdict, score, blocking_findings and residual risks. At least one
+critic must challenge the frame. Assign validation_layer and review_quality
+to separate agents. Use domain for other critic types. Name the validation
+layer (structured-validator, raw-artifact or derived-verdict).
+
+Stop on concerns, vetoes, failures or missing evidence. Preserve all records.
+Use the regular review-template and import-review workflow for a blocking
+lineage, reruns, waivers or other nonstandard dispositions. Do not rewrite
+a reviewer's judgment. This helper supports unanimous first-round submissions.
+
+Inspect every command and conclusion before replay. Commands run with local
+permissions. Names and checksums do not authenticate reviewers or establish
+the truth of their conclusions. Use only trusted, independently delivered
+submissions. Keep a single writer during assembly.
+
+```sh
+python3 -B scripts/agent-review.py "$packet" "$inbox" assemble --replay-trusted-probes
+./governance import-review --packet "$packet" --from "archive/v2/artifacts/$(basename "$packet" .yml)-review-import.yml"
+./governance check --packet "$packet" --require-stable
+```
+
+Assembly replays commands through the existing validator and produces
+the standard import and transcripts. It cannot grant a waiver, change
+the packet decision or publish. Follow the existing publication process
+only after successful import and stable validation.
+
 ## Active Roadmap
 
 Use `backlog/v2-roadmap.md` as the single active roadmap.
